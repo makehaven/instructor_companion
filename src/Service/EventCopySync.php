@@ -59,6 +59,9 @@ class EventCopySync {
     'field_civi_event_staff_contact',
     'field_civi_event_documents',
     'field_civi_event_sessions',
+    // A class or program's own instructor pay rate (xero_bills_sync), so a
+    // repeat run pays the same without staff re-entering it.
+    'field_civi_event_pay_rate',
   ];
 
   public function __construct(
