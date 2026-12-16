@@ -24,7 +24,7 @@ class InstructorProfileResolver {
    * Returns an associative array of prefill values, or an empty array if
    * the user has no usable instructor context.
    *
-   * Keys: name, email, phone, bio, compensation, photo_fid, has_profile.
+   * Keys: name, email, phone, bio, photo_fid, has_profile.
    */
   public function getPrefillForUser(AccountInterface $account): array {
     if ($account->isAnonymous()) {
@@ -43,7 +43,6 @@ class InstructorProfileResolver {
       'phone' => $this->firstValue($user, 'field_phone_primary')
         ?? $this->firstValue($user, 'field_phone'),
       'bio' => NULL,
-      'compensation' => NULL,
       'photo_fid' => NULL,
     ];
 
@@ -53,10 +52,6 @@ class InstructorProfileResolver {
       $bio = $this->firstValue($profile, 'field_instructor_bio');
       if ($bio !== NULL) {
         $out['bio'] = strip_tags((string) $bio);
-      }
-      $rate = $this->firstValue($profile, 'field_instructor_rate');
-      if ($rate !== NULL && $rate !== '') {
-        $out['compensation'] = '$' . $rate . '/hour (from saved profile)';
       }
       $photo_fid = $this->firstValue($profile, 'field_instructor_photo');
       if ($photo_fid !== NULL && $photo_fid !== '') {

@@ -1443,7 +1443,9 @@ function instructor_companion_form_civicrm_event_civicrm_event_add_form_alter(&$
  *
  * Prefills the "Instructor" fieldset of the Workshop Proposal webform
  * (webform_497) from the current user's instructor profile so logged-in
- * instructors don't re-enter bio, rate, name, email, etc. every time.
+ * instructors don't re-enter bio, name, email, etc. every time. Compensation
+ * is not prefilled: the profile holds the rate the instructor asked for, and
+ * a proposal that repeats it reads as agreed pay (Ashley 2026-12-10).
  *
  * Matches by form_id prefix because the webform is rendered via a webform
  * node, which produces a form ID like
@@ -1497,7 +1499,6 @@ function instructor_companion_form_alter(array &$form, FormStateInterface $form_
     'e_mail_address_25' => $prefill['email'] ?? NULL,
     'phone_number_25' => $prefill['phone'] ?? NULL,
     'bio_25' => $prefill['bio'] ?? NULL,
-    'instructor_compensation_25' => $prefill['compensation'] ?? NULL,
   ];
 
   if (!isset($form['elements']['fieldset_about_the_instructor'])) {
